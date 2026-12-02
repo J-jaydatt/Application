@@ -1,0 +1,74 @@
+name: docker-application
+services:
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:14
+    container_name: postgres-newDB
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: User
+      POSTGRES_USER: jay
+      POSTGRES_PASSWORD: 12341234
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jay -d User"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+  # Spring Boot Application
+  application:
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: springboot-app
+    restart: unless-stopped
+
+    ports:
+      - "9090:8080"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/User
+      SPRING_DATASOURCE_USERNAME: jay
+      SPRING_DATASOURCE_PASSWORD: 12341234
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+
+  # pgAdmin 4
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin4
+    restart: unless-stopped
+
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+
+    ports:
+      - "5051:80"
+
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+
+volumes:
+  postgres_data:
+  pgadmin_data:
+
