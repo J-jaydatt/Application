@@ -4,7 +4,7 @@ services:
   # PostgreSQL Database
   postgres:
     image: postgres:14
-    container_name: postgres-newDB
+    container_name: postgres-newDB2
     restart: unless-stopped
 
     environment:
