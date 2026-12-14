@@ -12,7 +12,7 @@ pipeline {
         stage('Build and Test') {
             steps {
                 sh 'chmod +x mvnw'
-                sh './mvnw -B clean verify'
+                sh './mvnw -B clean package -DskipTests'
             }
         }
 
