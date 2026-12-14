@@ -27,6 +27,11 @@ pipeline {
         	sh 'docker build -t springboot-app:latest .'
    		  }
 	}
+	stage('Docker Deploy') {
+        steps {
+            sh 'docker compose up -d --no-deps --no-build application'
+        }
+    }
     }
 }
 
