@@ -9,10 +9,17 @@ pipeline {
             }
         }
 
+        stage('Build and Test') {
+            steps {
+                sh 'chmod +x mvnw'
+                sh './mvnw -B clean verify'
+            }
+        }
+
         stage('Verify Project') {
             steps {
-                sh 'echo "GitHub checkout successful!"'
-                sh 'ls -lah'
+                sh 'echo "Build completed successfully!"'
+                sh 'ls -lah target/'
             }
         }
     }
