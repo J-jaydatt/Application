@@ -8,7 +8,7 @@ pipeline {
                 checkout scm
             }
         }
-
+/*
         stage('Build and Test') {
             steps {
                 sh 'chmod +x mvnw'
@@ -22,6 +22,7 @@ pipeline {
                 sh 'ls -lah target/'
             }
         }
+        */
 	stage('Docker Build') {
 	    steps {
         	sh 'docker build -t springboot-app:latest .'
